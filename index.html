@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI in the Classroom • Training Module • Designed by Hana Morsi</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220;
+  --card:#111a2e;
+  --muted:#98a2b3;
+  --text:#e6eaf2;
+  --accent:#66d9ff;
+  --accent2:#a78bfa;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --err:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; background:var(--bg); color:var(--text)}
+a{color:var(--accent)}
+.container{max-width:980px;margin:0 auto;padding:32px}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.badge{font-size:12px;padding:6px 10px;border:1px solid #2a3550;border-radius:999px;color:var(--muted)}
+.title{font-size:30px;font-weight:800;letter-spacing:.2px}
+.subtitle{color:var(--muted);margin-top:6px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid #273558;border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.footer{margin-top:28px;font-size:12px;color:var(--muted);text-align:center}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.col{flex:1;min-width:260px}
+.btn{background:linear-gradient(180deg,var(--accent),#4fb9d8);border:0;color:#03121a;font-weight:700;border-radius:12px;padding:12px 16px;cursor:pointer}
+.btn-outline{background:transparent;border:1px solid #2a3550;color:var(--text)}
+.btn.small{padding:8px 10px;border-radius:10px}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.stepper .dot{width:10px;height:10px;border-radius:50%;border:1px solid #2a3550}
+.stepper .dot.active{background:var(--accent)}
+.kpi{display:flex;gap:14px;align-items:center}
+.kpi .num{font-size:28px;font-weight:800}
+hr{border:0;border-top:1px solid #273558;margin:18px 0}
+.list{margin:0;padding-left:18px;color:#d6d9e3}
+.toast{display:none;margin-top:12px;padding:10px 14px;border-radius:10px;background:#0f1b34;border:1px solid #28406d}
+.toast.show{display:block}
+.drag-area{display:flex;gap:12px;flex-wrap:wrap}
+.tag{padding:10px 12px;border-radius:10px;border:1px dashed #42517a;cursor:grab}
+.dropzone{min-height:52px;border:1px dashed #3e4c71;border-radius:12px;padding:10px}
+.correct{border-color:var(--ok)!important}
+.incorrect{border-color:var(--err)!important}
+textarea{width:100%;min-height:120px;background:#0f1b34;color:var(--text);border:1px solid #28406d;border-radius:12px;padding:12px}
+input[type=text]{width:100%;background:#0f1b34;color:var(--text);border:1px solid #28406d;border-radius:12px;padding:10px}
+label{display:block;margin:8px 0 6px;color:#c6cbda}
+.module-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.module-nav button{border:1px solid #2a3550;background:transparent;color:var(--text);padding:8px 10px;border-radius:10px;cursor:pointer}
+.module-nav button.active{background:#16233f;border-color:#38527f}
+.note{font-size:13px;color:#b4bbcc}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="badge">Micro‑learning • 20–25 min</div>
+      <div class="title">AI in the Classroom: Opportunities & Integrity</div>
+      <div class="subtitle">Scenario-based micro‑course for High School Teachers • <strong>Designed by Hana Morsi</strong></div>
+      <div class="stepper">
+        <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="module-nav">
+        <button onclick="go(0)" class="active">Welcome</button>
+        <button onclick="go(1)">Module 1</button>
+        <button onclick="go(2)">Module 2</button>
+        <button onclick="go(3)">Module 3</button>
+        <button onclick="go(4)">Wrap‑Up</button>
+      </div>
+    </div>
+    <div class="kpi card" style="min-width:240px">
+      <div class="num" id="est">~25</div>
+      <div>
+        <div><strong>Estimated minutes</strong></div>
+        <div class="note">Self‑paced • Interactive</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 0 Welcome -->
+  <div class="screen card" id="screen0">
+    <h2>Welcome & Framing</h2>
+    <p>You receive a flawless essay—sophisticated vocabulary, perfect citations, written overnight. Authentic or AI‑assisted? Your next move sets the tone for learning <em>and</em> integrity.</p>
+    <ul class="list">
+      <li>Explore what AI can (and cannot) do in a secondary classroom.</li>
+      <li>Practice judgment calls with a real‑world scenario.</li>
+      <li>Draft a concise AI policy you can share with students.</li>
+    </ul>
+    <hr/>
+    <button class="btn" onclick="go(1)">Start Module 1</button>
+  </div>
+
+  <!-- Screen 1 Module 1 -->
+  <div class="screen card" id="screen1" style="display:none">
+    <h2>Module 1 • AI: Friend or Foe?</h2>
+    <p><strong>Objective:</strong> Distinguish benefits and risks of classroom AI to support informed, ethical use.</p>
+    <div class="row">
+      <div class="col">
+        <h3>AI Myths vs Facts</h3>
+        <p class="note">Drag each statement into the correct box.</p>
+        <div class="drag-area" id="myths"></div>
+      </div>
+      <div class="col">
+        <label>Myths</label>
+        <div class="dropzone" id="mythZone"></div>
+        <label style="margin-top:14px">Facts</label>
+        <div class="dropzone" id="factZone"></div>
+        <div id="mythToast" class="toast"></div>
+      </div>
+    </div>
+    <hr/>
+    <button class="btn-outline small" onclick="go(0)">Back</button>
+    <button class="btn small" onclick="go(2)">Next: Academic Integrity</button>
+  </div>
+
+  <!-- Screen 2 Module 2 -->
+  <div class="screen card" id="screen2" style="display:none">
+    <h2>Module 2 • Academic Integrity with AI</h2>
+    <p><strong>Objective:</strong> Evaluate responses to potential AI‑assisted work using transparent, teachable approaches.</p>
+    <div class="card">
+      <p><strong>Case:</strong> Two essays. Essay A is concise with personal anecdotes and minor errors. Essay B is polished with generic phrasing and flawless citations submitted at 2:07 a.m.</p>
+      <p><em>What do you do?</em></p>
+      <div class="row">
+        <button class="btn-outline" onclick="chooseScenario('zero')">Give Essay B a zero for suspected misuse</button>
+        <button class="btn-outline" onclick="chooseScenario('redo')">Allow a redo, no further action</button>
+        <button class="btn" onclick="chooseScenario('coach')">Coach the student + clarify AI norms</button>
+      </div>
+      <div id="scenarioFeedback" class="toast show" style="display:block;margin-top:14px">Choose an option to see feedback.</div>
+    </div>
+    <p class="note">High‑level prompt: <em>How would your response change if the student has an IEP, is an English learner, or has limited home support?</em></p>
+    <hr/>
+    <button class="btn-outline small" onclick="go(1)">Back</button>
+    <button class="btn small" onclick="go(3)">Next: Ethical Use</button>
+  </div>
+
+  <!-- Screen 3 Module 3 -->
+  <div class="screen card" id="screen3" style="display:none">
+    <h2>Module 3 • Ethical & Effective AI</h2>
+    <p><strong>Objective:</strong> Model responsible AI and design one integration in your content area.</p>
+    <div class="row">
+      <div class="col">
+        <h3>Classroom‑Ready Uses</h3>
+        <ul class="list">
+          <li>Generate differentiated question sets, then <em>vet</em> for accuracy.</li>
+          <li>Create discussion prompts that target <em>analysis</em> and <em>evaluation</em>.</li>
+          <li>Draft accommodations (sentence frames, glossaries) with human review.</li>
+          <li>Role‑play simulations for debate and Socratic seminars.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Draft Your AI Use Policy</h3>
+        <label for="policy">In 2–4 sentences, describe what’s acceptable and how students should cite AI assistance.</label>
+        <textarea id="policy" placeholder="Example: You may use AI tools for brainstorming and outlining. You must disclose any AI assistance and cite the tool..."></textarea>
+        <div class="row">
+          <button class="btn small" onclick="savePolicy()">Save Draft</button>
+          <button class="btn-outline small" onclick="exportPolicy()">Export .txt</button>
+        </div>
+        <div id="policyToast" class="toast"></div>
+      </div>
+    </div>
+    <hr/>
+    <button class="btn-outline small" onclick="go(2)">Back</button>
+    <button class="btn small" onclick="go(4)">Go to Wrap‑Up</button>
+  </div>
+
+  <!-- Screen 4 Wrap-Up -->
+  <div class="screen card" id="screen4" style="display:none">
+    <h2>Wrap‑Up & Next Steps</h2>
+    <p><strong>Key Takeaways</strong></p>
+    <ul class="list">
+      <li>AI can accelerate learning <em>and</em> amplify risk—policy + pedagogy must work together.</li>
+      <li>Coaching and clear expectations reduce misuse better than punitive surprise.</li>
+      <li>Teachers model ethical practice by citing their own AI use and explaining limitations.</li>
+    </ul>
+    <p><strong>Performance Task:</strong> Post your policy draft and a one‑sentence plan for integrating AI in your next unit.</p>
+    <hr/>
+    <p class="note">© 2025 <strong>Hana Morsi</strong> • This sample is for demonstration and portfolio use.</p>
+    <div class="row">
+      <button class="btn-outline small" onclick="go(3)">Back</button>
+      <button class="btn small" onclick="go(0)">Restart</button>
+    </div>
+  </div>
+
+  <div class="footer">Designed by Hana Morsi • SCORM sample & HTML demo</div>
+</div>
+<script>
+// Minimal SCORM 1.2 adapter shim so the package "works" if an LMS calls the API.
+// This won't fully implement SCORM, but keeps the demo self-contained.
+window.API = {
+  LMSInitialize: function(){ console.log('LMSInitialize'); return "true";},
+  LMSFinish: function(){ console.log('LMSFinish'); return "true";},
+  LMSGetValue: function(){ return "";},
+  LMSSetValue: function(){ return "true";},
+  LMSCommit: function(){ return "true";},
+  LMSGetLastError: function(){ return "0";},
+  LMSGetErrorString: function(){ return "";},
+  LMSGetDiagnostic: function(){ return "";}
+};
+
+const state = {
+  step: 0,
+  mythFacts: {
+    "AI writes entire essays undetectably every time.": false,
+    "AI can hallucinate incorrect information.": true,
+    "Asking AI to brainstorm is always plagiarism.": false,
+    "Clear classroom AI norms reduce misuse.": true
+  },
+  mythPlaced: {},
+  scenarioChoice: null,
+  policyDraft: ""
+};
+
+function go(step){
+  state.step = step;
+  document.querySelectorAll('.screen').forEach((s,i)=>{
+    s.style.display = (i===step)?'block':'none';
+  });
+  document.querySelectorAll('.stepper .dot').forEach((d,i)=>{
+    d.classList.toggle('active', i<=step);
+  });
+  document.querySelectorAll('.module-nav button').forEach((b,i)=>{
+    b.classList.toggle('active', i===step);
+  });
+}
+
+function initMyths(){
+  const mythArea = document.getElementById('myths');
+  mythArea.innerHTML = "";
+  Object.keys(state.mythFacts).forEach((text,i)=>{
+    const el = document.createElement('div');
+    el.className='tag';
+    el.draggable=true;
+    el.textContent=text;
+    el.dataset.key = text;
+    el.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', text);
+    });
+    mythArea.appendChild(el);
+  });
+  document.querySelectorAll('.dropzone').forEach(dz=>{
+    dz.addEventListener('dragover', e=>e.preventDefault());
+    dz.addEventListener('drop', e=>{
+      e.preventDefault();
+      const key = e.dataTransfer.getData('text/plain');
+      const isFactZone = dz.id==='factZone';
+      const correct = state.mythFacts[key]===isFactZone;
+      const pill = document.createElement('div');
+      pill.className = 'tag';
+      pill.textContent = key;
+      dz.appendChild(pill);
+      dz.classList.remove('incorrect','correct');
+      dz.classList.add(correct?'correct':'incorrect');
+      state.mythPlaced[key]=isFactZone;
+      showToast('mythToast', correct ? 'Nice! That belongs here.' : 'Not quite—think again. Consider how AI actually behaves.');
+    });
+  });
+}
+
+function showToast(id,msg){
+  const t=document.getElementById(id);
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+function chooseScenario(choice){
+  state.scenarioChoice = choice;
+  const fb = document.getElementById('scenarioFeedback');
+  if(choice==='coach'){
+    fb.innerHTML = '<span style="color:var(--ok);font-weight:700">Strong move:</span> Coaching with transparent expectations builds integrity and skills. Document your policy and follow up.';
+  }else if(choice==='zero'){
+    fb.innerHTML = '<span style="color:var(--warn);font-weight:700">Partial:</span> Academic integrity matters, but a zero without investigation or guidance can miss a teachable moment.';
+  }else{
+    fb.innerHTML = '<span style="color:var(--warn);font-weight:700">Partial:</span> A do-over is empathetic—pair it with explicit AI norms and skill-building supports.';
+  }
+}
+
+function savePolicy(){
+  const v = document.getElementById('policy').value.trim();
+  state.policyDraft = v;
+  showToast('policyToast', v ? 'Saved! Export at the end.' : 'Write a short policy before saving.');
+}
+
+function exportPolicy(){
+  const blob = new Blob([state.policyDraft||''], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Hana_Morsi_AI_Classroom_Policy_Draft.txt';
+  a.click();
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  go(0);
+  initMyths();
+});
+</script>
+</body>
+</html>
